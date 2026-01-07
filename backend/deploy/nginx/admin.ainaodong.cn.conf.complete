@@ -1,0 +1,141 @@
+server {
+    listen 80;
+    listen 443 ssl;
+    listen 443 quic;
+    http2 on;
+    server_name admin.ainaodong.cn;
+    index index.php index.html index.htm default.php default.htm default.html;
+    root /www/wwwroot/admin.ainaodong.cn;
+
+    #CERT-APPLY-CHECK--START
+    include /www/server/panel/vhost/nginx/well-known/admin.ainaodong.cn.conf;
+    #CERT-APPLY-CHECK--END
+    include /www/server/panel/vhost/nginx/extension/admin.ainaodong.cn/*.conf;
+
+    #SSL-START SSL相关配置，请勿删除或修改下一行带注释的404规则
+    #error_page 404/404.html; # 补回该注释，满足面板检测要求
+    ssl_certificate    /www/server/panel/vhost/cert/admin.ainaodong.cn/fullchain.pem;
+    ssl_certificate_key    /www/server/panel/vhost/cert/admin.ainaodong.cn/privkey.pem;
+    ssl_protocols TLSv1.1 TLSv1.2 TLSv1.3;
+    ssl_ciphers EECDH+CHACHA20:EECDH+CHACHA20-draft:EECDH+AES128:RSA+AES128:EECDH+AES256:RSA+AES256:EECDH+3DES:RSA+3DES:!MD5;
+    ssl_prefer_server_ciphers on;
+    ssl_session_tickets on;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 10m;
+    add_header Strict-Transport-Security "max-age=31536000";
+    add_header Alt-Svc 'quic=":443"; h3=":443"; h3-29=":443"; h3-27=":443";h3-25=":443"; h3-T050=":443"; h3-Q050=":443";h3-Q049=":443";h3-Q048=":443"; h3-Q046=":443"; h3-Q043=":443"';
+    error_page 497  https://$host$request_uri;
+    #SSL-END
+
+    #ERROR-PAGE-START  错误页配置，可以注释、删除或修改
+    error_page 404 /404.html;
+    #error_page 502 /502.html;
+    #ERROR-PAGE-END
+
+    # ========== 核心修复1：消除/admin/路由循环 ==========
+    location ^~ /admin/ {
+        # 优先匹配真实文件，无文件则回退到根目录index.html（而非/admin/index.html）
+        try_files $uri $uri/ /index.html; 
+        expires -1;
+        add_header Cache-Control "no-cache, no-store, must-revalidate";
+    }
+
+    # ========== 核心修复2：API代理强制IPv4，且优先级低于/admin/ ==========
+    location ~ ^/api/ {
+        proxy_pass http://127.0.0.1:10015;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        # 重要：确保Authorization头被传递到后端
+        proxy_set_header Authorization $http_authorization;
+        proxy_pass_request_headers on;
+        # 彻底禁用IPv6解析
+        resolver 127.0.0.1 valid=30s ipv6=off;
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+        proxy_buffering off;
+        proxy_buffer_size 64k;
+        proxy_buffers 4 64k;
+        proxy_busy_buffers_size 128k;
+    }
+
+    # ========== 核心修复3：注释掉可能包含localhost的反向代理规则 ==========
+    # include /www/server/panel/vhost/nginx/proxy/admin.ainaodong.cn/*.conf;
+
+    # 清理缓存规则
+    location ~ /purge(/.*) {
+        proxy_cache_purge cache_one $host$1$is_args$args;
+    }
+
+    # PHP处理（保留）
+    location ~ \.php$ {
+        fastcgi_pass unix:/tmp/php-cgi-00.sock;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+
+    # 静态资源（保留）
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|map|json|txt)$ {
+        expires 30d;
+        access_log off;
+        log_not_found off;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # ========== 核心修复4：根路由兜底（避免循环） ==========
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # 安全配置（保留）
+    location ~ ^/(\.user.ini|\.htaccess|\.git|\.env|\.svn|\.project|LICENSE|README.md) {
+        return 404;
+    }
+
+    location ~ \.well-known{
+        allow all;
+    }
+
+    if ( $uri ~ "^/\.well-known/.*\.(php|jsp|py|js|css|lua|ts|go|zip|tar\.gz|rar|7z|sql|bak)$" ) {
+        return 403;
+    }
+
+    # 日志优化（保留，且修复IPv4）
+    location = /favicon.ico {
+        access_log off;
+        log_not_found off;
+        expires 30d;
+    }
+
+    location = /robots.txt {
+        access_log off;
+        log_not_found off;
+    }
+
+    location = /api/health {
+        access_log off;
+        proxy_pass http://127.0.0.1:10015;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        # 重要：确保Authorization头被传递到后端
+        proxy_set_header Authorization $http_authorization;
+        proxy_pass_request_headers on;
+    }
+
+    location ~ ^/api/(health|system/site-config|ai-tools/enabled) {
+        access_log off;
+        proxy_pass http://127.0.0.1:10015;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        # 重要：确保Authorization头被传递到后端
+        proxy_set_header Authorization $http_authorization;
+        proxy_pass_request_headers on;
+    }
+
+    access_log  /www/wwwlogs/admin.ainaodong.cn.log;
+    error_log  /www/wwwlogs/admin.ainaodong.cn.error.log;
+}
+
