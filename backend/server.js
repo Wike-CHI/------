@@ -212,6 +212,24 @@ const bootstrapRedis = async () => {
     }
     // Redis连接成功，系统正常运行
     logger.log('✅ Redis 初始化完成');
+
+    // 初始化缓存统计服务
+    try {
+      const { getCacheStatsService } = require('./services/cacheStatsService');
+      getCacheStatsService();
+      logger.log('✅ 缓存统计服务已初始化');
+    } catch (cacheStatsError) {
+      logger.warn('⚠️ 缓存统计服务初始化失败:', cacheStatsError.message);
+    }
+
+    // 异步执行缓存预热（不阻塞服务启动）
+    try {
+      const { executeCacheWarmup } = require('./services/cacheWarmupService');
+      executeCacheWarmup({ blocking: false });
+      logger.log('ℹ️  缓存预热已在后台启动');
+    } catch (warmupError) {
+      logger.warn('⚠️ 缓存预热启动失败:', warmupError.message);
+    }
   } catch (error) {
     // 🔒 修复：捕获异常，记录错误但不阻止启动
     logger.error('⚠️ Redis初始化失败，系统将降级运行:', error.message);
