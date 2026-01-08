@@ -21,12 +21,12 @@ const FRONTEND_ORIGINS = [
   process.env.FRONTEND_URL,
   process.env.ADMIN_URL,
   // 生产环境域名
-  'https://ainaodong.cn',
-  'http://ainaodong.cn',
-  'https://www.ainaodong.cn',
-  'http://www.ainaodong.cn',
-  'https://admin.ainaodong.cn',
-  'http://admin.ainaodong.cn',
+  'https://kairos.xingjuai.icu',
+  'http://kairos.xingjuai.icu',
+  'https://www.kairos.xingjuai.icu',
+  'http://www.kairos.xingjuai.icu',
+  'https://admin.kairos.xingjuai.icu',
+  'http://admin.kairos.xingjuai.icu',
   // 微信相关域名
   'https://open.weixin.qq.com',
   'https://res.wx.qq.com',
@@ -72,9 +72,9 @@ const corsOptions = {
     else if (process.env.NODE_ENV === 'production') {
       // 检查是否是允许的域名（包括子域名）
       const allowedDomains = [
-        'ainaodong.cn',
-        'admin.ainaodong.cn',
-        'www.ainaodong.cn'
+        'kairos.xingjuai.icu',
+        'admin.kairos.xingjuai.icu',
+        'www.kairos.xingjuai.icu'
       ];
       const isAllowed = allowedDomains.some(domain => {
         try {
@@ -148,9 +148,9 @@ app.use(responseMiddleware);
 // 开发环境：使用 Express 静态文件服务（只读访问）
 // 注意：实际的文件写入权限由文件系统控制，这里只是提供只读访问
 // 使用环境变量 GENERATED_DIR 配置路径（最灵活），如果没有设置则根据 NODE_ENV 自动判断
-const generatedDir = process.env.GENERATED_DIR || 
+const generatedDir = process.env.GENERATED_DIR ||
   (process.env.NODE_ENV === 'production'
-    ? '/www/wwwroot/naodong-backend/generated'
+    ? '/www/wwwroot/kairos-backend/generated'
     : path.join(__dirname, 'generated'));
 
 // 静态文件服务：确保 CORS 头正确设置

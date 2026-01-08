@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const envPath = path.join(__dirname, '.env');
-const cloudUri = 'mongodb://admin:admin123@47.111.164.122:27017/naodongAI?authSource=admin';
+const cloudUri = 'mongodb://admin:admin123@47.111.164.122:27017/kairos?authSource=admin';
 
 console.log('=== 更新 MongoDB URI 配置 ===\n');
 

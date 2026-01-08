@@ -10,7 +10,7 @@ const AITool = require('../models/AiTool');
 
 async function testAPIConfig() {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai');
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos');
     console.log('✅ MongoDB 连接成功\n');
 
     // 1. 检查环境变量

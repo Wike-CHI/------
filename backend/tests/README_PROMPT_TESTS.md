@@ -36,7 +36,7 @@
 
 ```bash
 # 进入 backend 目录
-cd /www/wwwroot/naodongAI/backend
+cd /www/wwwroot/kairos/backend
 
 # 运行测试脚本
 ./tests/runPromptTests.sh
@@ -46,7 +46,7 @@ cd /www/wwwroot/naodongAI/backend
 
 ```bash
 # 进入 backend 目录
-cd /www/wwwroot/naodongAI/backend
+cd /www/wwwroot/kairos/backend
 
 # 运行指定测试文件
 npm test -- tests/promptTemplate.test.js
@@ -55,7 +55,7 @@ npm test -- tests/promptTemplate.test.js
 ### 方法三：使用 Mocha 直接运行
 
 ```bash
-cd /www/wwwroot/naodongAI/backend
+cd /www/wwwroot/kairos/backend
 
 npx mocha tests/promptTemplate.test.js --reporter spec --timeout 15000 --exit
 ```
@@ -347,7 +347,7 @@ MongoError: E11000 duplicate key error
 **解决方案**:
 ```bash
 # 清理测试数据
-mongo naodongai_test --eval "db.aitools.deleteMany({identifier: /^test-/})"
+mongo kairos_test --eval "db.aitools.deleteMany({identifier: /^test-/})"
 
 # 重新运行测试
 ./tests/runPromptTests.sh
@@ -365,7 +365,7 @@ Error: Cannot find module 'chai'
 **解决方案**:
 ```bash
 # 安装测试依赖
-cd /www/wwwroot/naodongAI/backend
+cd /www/wwwroot/kairos/backend
 npm install --save-dev mocha chai supertest
 ```
 
@@ -408,7 +408,7 @@ npm run test:watch
 
 ```bash
 # 连接到测试数据库
-mongo naodongai_test
+mongo kairos_test
 
 # 清理测试工具
 db.aitools.deleteMany({identifier: /^test-/})

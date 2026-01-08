@@ -11,18 +11,18 @@ const USER_ASSET_LIMIT = parseInt(process.env.USER_ASSET_LIMIT || '200', 10);
 const USER_ASSET_SLICE = Number.isFinite(USER_ASSET_LIMIT) && USER_ASSET_LIMIT > 0 ? -USER_ASSET_LIMIT : -200;
 
 // 目录配置
-const GENERATED_DIR = process.env.GENERATED_DIR || 
-  (NODE_ENV === 'production' ? '/www/wwwroot/naodong-backend/generated' : path.join(__dirname, '..', '..', 'generated'));
+const GENERATED_DIR = process.env.GENERATED_DIR ||
+  (NODE_ENV === 'production' ? '/www/wwwroot/kairos-backend/generated' : path.join(__dirname, '..', '..', 'generated'));
 const UPLOADS_TEMP_DIR = NODE_ENV === 'production'
-  ? '/www/wwwroot/naodong-backend/uploads/temp'
+  ? '/www/wwwroot/kairos-backend/uploads/temp'
   : path.join(__dirname, '..', '..', 'uploads', 'temp');
 
 // API URL配置
-const PUBLIC_API_URL = process.env.PUBLIC_API_URL || process.env.API_BASE_URL || process.env.VITE_API_URL || 
-  (NODE_ENV === 'production' ? 'https://api.ainaodong.cn' : 'http://localhost:10015');
-// 注意：用于外部API访问的URL（需要使用 ainaodong.cn 而不是 api.ainaodong.cn，确保外部API能访问）
-const PUBLIC_FILE_URL = process.env.PUBLIC_API_URL || process.env.API_BASE_URL || process.env.VITE_API_URL || 
-  (NODE_ENV === 'production' ? 'https://ainaodong.cn' : 'https://ainaodong.cn');
+const PUBLIC_API_URL = process.env.PUBLIC_API_URL || process.env.API_BASE_URL || process.env.VITE_API_URL ||
+  (NODE_ENV === 'production' ? 'https://api.kairos.xingjuai.icu' : 'http://localhost:10015');
+// 注意：用于外部API访问的URL（需要使用 kairos.xingjuai.icu 而不是 api.kairos.xingjuai.icu，确保外部API能访问）
+const PUBLIC_FILE_URL = process.env.PUBLIC_API_URL || process.env.API_BASE_URL || process.env.VITE_API_URL ||
+  (NODE_ENV === 'production' ? 'https://kairos.xingjuai.icu' : 'https://kairos.xingjuai.icu');
 
 // 日志配置
 const isProduction = NODE_ENV === 'production';

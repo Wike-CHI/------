@@ -15,7 +15,7 @@ const AiModel = require('../models/AiModel');
 // 连接数据库
 async function connectDB() {
   try {
-    const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai';
+    const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos';
     await mongoose.connect(mongoUri, {
       useNewUrlParser: true,
       useUnifiedTopology: true

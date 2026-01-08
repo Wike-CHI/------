@@ -32,7 +32,7 @@ async function fixApiKeyConfiguration() {
     // 1️⃣ 连接数据库
     console.log('【步骤 1/5】连接数据库...');
     connection = await mongoose.connect(
-      process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongAI',
+      process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos',
       {
         useNewUrlParser: true,
         useUnifiedTopology: true

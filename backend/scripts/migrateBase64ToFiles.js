@@ -97,9 +97,9 @@ const saveBase64ToFile = (base64Data, mimeType) => {
   const fileName = `${timestamp}_${uuid}.${extension}`;
   
   // 构建输出目录
-  const baseDir = process.env.GENERATED_DIR || 
+  const baseDir = process.env.GENERATED_DIR ||
     (process.env.NODE_ENV === 'production'
-      ? '/www/wwwroot/naodong-backend/generated'
+      ? '/www/wwwroot/kairos-backend/generated'
       : path.join(__dirname, '..', 'generated'));
   const dateDirPath = path.join(baseDir, dateDir);
   

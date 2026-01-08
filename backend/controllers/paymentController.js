@@ -181,8 +181,8 @@ const createAlipayOrder = async (req, res) => {
     
     // 电脑网站支付
     // 使用公网地址（支付宝要求 notify_url 必须是公网可访问的）
-    const backendUrl = process.env.BACKEND_URL || 'https://www.ainaodong.cn';
-    const frontendUrl = process.env.FRONTEND_URL || 'https://www.ainaodong.cn';
+    const backendUrl = process.env.BACKEND_URL || 'https://www.kairos.xingjuai.icu';
+    const frontendUrl = process.env.FRONTEND_URL || 'https://www.kairos.xingjuai.icu';
     
     const pcOrderData = {
       ...alipayOrderData,
@@ -896,7 +896,7 @@ const createAlipayQROrder = async (req, res) => {
     }
 
     // 使用公网地址
-    const backendUrl = process.env.BACKEND_URL || 'https://www.ainaodong.cn';
+    const backendUrl = process.env.BACKEND_URL || 'https://www.kairos.xingjuai.icu';
     
     // 调用支付宝当面付预创建接口
     const bizContent = {

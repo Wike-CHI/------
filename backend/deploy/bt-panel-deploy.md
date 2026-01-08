@@ -19,12 +19,12 @@ bcrypt 是原生模块，Windows 和 Linux 的二进制文件不兼容。在 Win
    ```
 
 2. **在宝塔面板中操作**：
-   - 进入项目目录（如：`/www/wwwroot/naodong-backend`）
+   - 进入项目目录（如：`/www/wwwroot/kairos-backend`）
    - 打开终端（宝塔面板 → 文件 → 终端）
 
 3. **删除旧的 node_modules**（如果已上传）
    ```bash
-   cd /www/wwwroot/naodong-backend
+   cd /www/wwwroot/kairos-backend
    rm -rf node_modules
    ```
 
@@ -51,7 +51,7 @@ bcrypt 是原生模块，Windows 和 Linux 的二进制文件不兼容。在 Win
    ```bash
    npm start
    # 或使用 PM2
-   pm2 start server.js --name naodong-backend
+   pm2 start server.js --name kairos-backend
    ```
 
 ### 注意事项
@@ -140,18 +140,18 @@ bcrypt 是原生模块，Windows 和 Linux 的二进制文件不兼容。在 Win
 
 2. **构建镜像**（在服务器上）
    ```bash
-   cd /www/wwwroot/naodong-backend
-   docker build -t naodong-backend:latest -f deploy/Dockerfile .
+   cd /www/wwwroot/kairos-backend
+   docker build -t kairos-backend:latest -f deploy/Dockerfile .
    ```
 
 3. **运行容器**
    ```bash
    docker run -d \
-     --name naodong-backend \
+     --name kairos-backend \
      -p 10015:3000 \
      --restart unless-stopped \
-     -v /www/wwwroot/naodong-backend/.env:/app/.env \
-     naodong-backend:latest
+     -v /www/wwwroot/kairos-backend/.env:/app/.env \
+     kairos-backend:latest
    ```
 
 ---
@@ -170,7 +170,7 @@ bcrypt 是原生模块，Windows 和 Linux 的二进制文件不兼容。在 Win
 
 3. **使用 PM2 管理进程**
    ```bash
-   pm2 start server.js --name naodong-backend
+   pm2 start server.js --name kairos-backend
    pm2 save
    pm2 startup
    ```

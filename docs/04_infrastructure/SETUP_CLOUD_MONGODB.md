@@ -10,7 +10,7 @@
 确保 `backend/.env` 文件存在，并包含以下配置：
 
 ```env
-MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/naodongAI?authSource=admin
+MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/kairos?authSource=admin
 ```
 
 ### 2. 创建或更新 `.env` 文件
@@ -21,7 +21,7 @@ MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/naodongAI?authSource=a
 ```powershell
 cd backend
 @"
-MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/naodongAI?authSource=admin
+MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/kairos?authSource=admin
 "@ | Out-File -FilePath .env -Encoding utf8
 ```
 
@@ -29,7 +29,7 @@ MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/naodongAI?authSource=a
 1. 在 `backend` 目录下创建 `.env` 文件
 2. 添加以下内容：
    ```
-   MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/naodongAI?authSource=admin
+   MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/kairos?authSource=admin
    ```
 
 ### 3. 验证配置
@@ -85,12 +85,12 @@ npm start
 
 **正确格式**:
 ```
-MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/naodongAI?authSource=admin
+MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/kairos?authSource=admin
 ```
 
 **错误格式**:
 ```
-MONGODB_URI="mongodb://admin:admin123@47.111.164.122:27017/naodongAI?authSource=admin"  # 不要加引号
+MONGODB_URI="mongodb://admin:admin123@47.111.164.122:27017/kairos?authSource=admin"  # 不要加引号
 MONGODB_URI = mongodb://...  # 不要有空格
 ```
 
@@ -116,7 +116,7 @@ MONGODB_URI = mongodb://...  # 不要有空格
 ```powershell
 cd backend
 $content = @"
-MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/naodongAI?authSource=admin
+MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/kairos?authSource=admin
 REDIS_URL=redis://localhost:6379
 PORT=8080
 "@
@@ -128,7 +128,7 @@ Write-Host "✅ .env 文件已创建"
 ```bash
 cd backend
 cat > .env << EOF
-MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/naodongAI?authSource=admin
+MONGODB_URI=mongodb://admin:admin123@47.111.164.122:27017/kairos?authSource=admin
 REDIS_URL=redis://localhost:6379
 PORT=8080
 EOF

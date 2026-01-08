@@ -334,7 +334,7 @@ async function runAllTests() {
   try {
     // 连接数据库
     console.log(`\n${colors.bright}连接数据库...${colors.reset}`);
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongAI');
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos');
     console.log(`${colors.green}✅ 数据库连接成功${colors.reset}`);
     
     // 运行测试

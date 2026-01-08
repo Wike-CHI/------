@@ -400,11 +400,11 @@ function getFilePathFromUrl(url) {
   // 处理相对路径（如 /uploads/...）
   if (url.startsWith('/')) {
     if (process.env.NODE_ENV === 'production') {
-      return path.join('/www/wwwroot/naodong-backend', url);
+      return path.join('/www/wwwroot/kairos-backend', url);
     }
     return path.join(__dirname, '..', url);
   }
-  
+
   // 处理完整URL（如 http://... 或 https://...）
   if (url.startsWith('http://') || url.startsWith('https://')) {
     try {
@@ -412,7 +412,7 @@ function getFilePathFromUrl(url) {
       const relativePath = urlObj.pathname;
       if (relativePath.startsWith('/uploads/')) {
         if (process.env.NODE_ENV === 'production') {
-          return path.join('/www/wwwroot/naodong-backend', relativePath);
+          return path.join('/www/wwwroot/kairos-backend', relativePath);
         }
         return path.join(__dirname, '..', relativePath);
       }

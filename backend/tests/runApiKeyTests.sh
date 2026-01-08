@@ -24,7 +24,7 @@ fi
 # 检查环境变量
 if [ -z "$MONGODB_URI" ]; then
     echo "⚠️  警告：未设置MONGODB_URI环境变量"
-    echo "   将使用默认值：mongodb://localhost:27017/naodongAI"
+    echo "   将使用默认值：mongodb://localhost:27017/kairos"
 fi
 
 if [ -z "$ENCRYPTION_KEY" ]; then

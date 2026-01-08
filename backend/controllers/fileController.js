@@ -5,8 +5,8 @@ const { authenticateToken, requireAdmin } = require('../middleware/auth');
 
 // 配置multer用于图片上传
 // 【生产环境替换】上传目录路径：
-// 开发环境：../uploads/images (相对于 controllers 目录，即 naodong-backend/uploads/images)
-// 生产环境：/www/wwwroot/naodong-backend/uploads/images
+// 开发环境：../uploads/images (相对于 controllers 目录，即 kairos-backend/uploads/images)
+// 生产环境：/www/wwwroot/kairos-backend/uploads/images
 // 如需修改，请同时更新：
 // 1. server.js 中的静态文件服务路径
 // 2. nginx.conf 中的 /uploads/ location 配置
@@ -15,7 +15,7 @@ const storage = multer.diskStorage({
     // 开发环境路径（相对路径）
     const uploadDir = path.join(__dirname, '../uploads/images');
     // 【生产环境替换】如需使用绝对路径，取消下面的注释并注释上面的行
-    // const uploadDir = '/www/wwwroot/naodong-backend/uploads/images';
+    // const uploadDir = '/www/wwwroot/kairos-backend/uploads/images';
     try {
       await fs.mkdir(uploadDir, { recursive: true });
       cb(null, uploadDir);
@@ -74,7 +74,7 @@ const uploadImage = async (req, res) => {
     // 开发环境：/uploads/images/${filename} (通过 server.js 的静态服务提供)
     // 生产环境：/uploads/images/${filename} (通过 nginx 的 /uploads/ location 提供)
     // 前端访问：如果使用相对路径，前端会添加 VITE_API_URL 前缀
-    // 生产环境前端 VITE_API_URL 应设置为：https://ainaodong.cn
+    // 生产环境前端 VITE_API_URL 应设置为：https://kairos.xingjuai.icu
     const fileUrl = `/uploads/images/${req.file.filename}`;
     const filePath = req.file.path;
     
@@ -284,9 +284,9 @@ const getPlaceholderImage = async (req, res) => {
     // 验证请求来源（检查 Referer 或 Origin）
     const referer = req.get('Referer') || req.get('Origin') || '';
     const allowedDomains = [
-      'ainaodong.cn',
-      'admin.ainaodong.cn',
-      'www.ainaodong.cn',
+      'kairos.xingjuai.icu',
+      'admin.kairos.xingjuai.icu',
+      'www.kairos.xingjuai.icu',
       'localhost',
       '127.0.0.1'
     ];

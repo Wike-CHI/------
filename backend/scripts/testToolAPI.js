@@ -72,7 +72,7 @@ function enrichToolData(tool) {
 
 async function testToolAPI() {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai');
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos');
     console.log('✅ MongoDB 连接成功\n');
 
     // 获取所有工具

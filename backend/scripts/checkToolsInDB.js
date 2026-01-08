@@ -10,7 +10,7 @@ const AITool = require('../models/AiTool');
 
 async function checkTools() {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai');
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos');
     console.log('✅ MongoDB 连接成功');
 
     const allTools = await AITool.find({}).sort({ created_at: -1 });

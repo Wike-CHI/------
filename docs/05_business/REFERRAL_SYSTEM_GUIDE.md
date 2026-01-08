@@ -296,7 +296,7 @@ if (response.success && response.data) {
 
 ```bash
 # 登录后调用接口
-curl -X GET https://ainaodong.cn/api/referral/my-referral-code \
+curl -X GET https://kairos.xingjuai.icu/api/referral/my-referral-code \
   -H "Authorization: Bearer YOUR_TOKEN"
 
 # 期望响应
@@ -323,7 +323,7 @@ curl -X GET https://ainaodong.cn/api/referral/my-referral-code \
 1. 用户A登录获取邀请码（如：ABC12345）
 2. 用户B使用微信登录，在URL中添加state参数：
    ```
-   https://ainaodong.cn/api/auth/wechat/callback?code=xxx&state=ABC12345
+   https://kairos.xingjuai.icu/api/auth/wechat/callback?code=xxx&state=ABC12345
    ```
 3. 验证：
    - 用户A获得50积分（推广奖励）
@@ -333,7 +333,7 @@ curl -X GET https://ainaodong.cn/api/referral/my-referral-code \
 ### 4. 测试推广列表
 
 ```bash
-curl -X GET https://ainaodong.cn/api/referral/list/USER_ID?page=1&limit=10 \
+curl -X GET https://kairos.xingjuai.icu/api/referral/list/USER_ID?page=1&limit=10 \
   -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
@@ -348,8 +348,8 @@ curl -X GET https://ainaodong.cn/api/referral/list/USER_ID?page=1&limit=10 \
 **解决方案**:
 1. 确认 `backend/routes/referral.js` 包含新路由
 2. 确认 `backend/controllers/referralController.js` 包含 `getMyReferralCode` 方法
-3. 重启后端服务: `pm2 restart naodong-backend`
-4. 检查后端日志: `pm2 logs naodong-backend`
+3. 重启后端服务: `pm2 restart kairos-backend`
+4. 检查后端日志: `pm2 logs kairos-backend`
 
 ### 问题2: 邀请码未显示
 

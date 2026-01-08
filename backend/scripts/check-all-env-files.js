@@ -130,7 +130,7 @@ function main() {
         console.log(`   配置: ${dotenvMatch[0]}`);
       } else {
         console.log('✅ server.js 使用默认配置加载 .env 文件');
-        console.log('   默认会加载: naodong-backend/.env');
+        console.log('   默认会加载: kairos-backend/.env');
       }
     }
   }
@@ -138,7 +138,7 @@ function main() {
   // 模拟实际加载（跳过，因为可能没有安装dotenv）
   console.log(`\n${'='.repeat(80)}`);
   console.log('\n📝 注意：实际加载需要运行服务器时才能确认');
-  console.log('   默认会加载: naodong-backend/.env');
+  console.log('   默认会加载: kairos-backend/.env');
   
   // 总结
   console.log(`\n${'='.repeat(80)}`);

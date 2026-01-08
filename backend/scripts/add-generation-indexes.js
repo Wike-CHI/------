@@ -12,7 +12,7 @@
 require('dotenv').config({ path: require('path').resolve(__dirname, '..', '.env') });
 const mongoose = require('mongoose');
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos';
 
 // AIGeneration Schema 定义（用于获取 collection）
 const aiGenerationSchema = new mongoose.Schema({

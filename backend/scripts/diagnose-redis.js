@@ -200,7 +200,7 @@ function provideSuggestions() {
   
   log('');
   log('如果使用 Docker Compose:', 'cyan');
-  log('  cd naodong-backend');
+  log('  cd kairos-backend');
   log('  docker-compose up -d redis');
 }
 

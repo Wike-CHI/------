@@ -47,7 +47,7 @@ if [ $? -eq 0 ]; then
     echo "  ✓ 有值时仍然进行正常验证"
     echo ""
     echo "后端服务器状态："
-    pm2 list | grep naodong-backend
+    pm2 list | grep kairos-backend
     echo ""
 else
     echo ""

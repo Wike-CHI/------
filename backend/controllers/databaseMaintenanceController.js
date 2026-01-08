@@ -32,8 +32,8 @@ exports.backupDatabase = async (req, res) => {
     }
     
     // 创建备份目录
-    const backupDir = process.env.NODE_ENV === 'production' 
-      ? '/www/wwwroot/naodong-backend/backups'
+    const backupDir = process.env.NODE_ENV === 'production'
+      ? '/www/wwwroot/kairos-backend/backups'
       : path.join(process.cwd(), 'backups');
     
     await fs.mkdir(backupDir, { recursive: true });

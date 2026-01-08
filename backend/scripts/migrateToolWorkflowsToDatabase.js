@@ -187,7 +187,7 @@ async function migratePresets() {
 async function main() {
   try {
     // 连接数据库
-    const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai';
+    const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos';
     await mongoose.connect(mongoUri);
     console.log('✅ 数据库连接成功\n');
     

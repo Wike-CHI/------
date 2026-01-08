@@ -13,7 +13,7 @@
 
 module.exports = {
   apps: [{
-    name: 'naodong-backend',
+    name: 'kairos-backend',
     script: './server.js',
     instances: 'max', // 使用所有 CPU 核心（推荐）
     // instances: 4, // 或者指定实例数量（如 4 个）

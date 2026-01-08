@@ -13,7 +13,7 @@ const CORRECT_CONFIG = {
   WECHAT_MP_APP_SECRET: 'f25692b0ed6d2c0449a34e89290aa651',
   WECHAT_MP_TOKEN: '3f2a8b9c1d4e5f6a7b8c9d0e1f2a3b4c',
   WECHAT_MP_ENCODING_AES_KEY: 'V2OZHfkzF0wsCxkNsl1OEMMtgmQWA3118bp0iBIjzIT',
-  WECHAT_REDIRECT_URI: 'https://ainaodong.cn/api/wechat-mp/message'
+  WECHAT_REDIRECT_URI: 'https://kairos.xingjuai.icu/api/wechat-mp/message'
 };
 
 console.log('📋 配置验证结果:\n');

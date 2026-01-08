@@ -125,8 +125,8 @@ async function cleanupTools() {
     
     // 环境变量已在文件顶部加载
     
-    // 连接数据库 - 使用环境变量或默认值naodongAI
-    const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongAI';
+    // 连接数据库 - 使用环境变量或默认值kairos
+    const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos';
     console.log('🔗 连接数据库:', MONGODB_URI.replace(/\/\/.*:.*@/, '//***:***@'));
     
     await mongoose.connect(MONGODB_URI, {

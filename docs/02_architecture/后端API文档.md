@@ -1,13 +1,13 @@
-# 脑洞后端 API 文档
+# 美丽发生（Kairos）后端 API 文档
 
 ## 概述
 
-本文档描述脑洞 AI 平台的 API 接口规范，供前端开发人员对接使用。
+本文档描述美丽发生 (kairos)AI 平台的 API 接口规范，供前端开发人员对接使用。
 
 ### 服务器地址
 
 - **开发环境**: `http://localhost:10015`
-- **生产环境**: `https://api.ainaodong.cn`
+- **生产环境**: `https://api.kairos.xingjuai.icu`
 
 ### 基础URL
 
@@ -82,12 +82,12 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| phone | string | 是 | 手机号，格式：1[3-9]xxxxxxxx |
-| code | string | 是 | 6位数字验证码 |
-| username | string | 否 | 用户名（注册时可选，不提供则自动生成） |
-| referral_code | string | 否 | 推广码 |
+| 参数名        | 类型   | 必填 | 说明                                   |
+| ------------- | ------ | ---- | -------------------------------------- |
+| phone         | string | 是   | 手机号，格式：1[3-9]xxxxxxxx           |
+| code          | string | 是   | 6位数字验证码                          |
+| username      | string | 否   | 用户名（注册时可选，不提供则自动生成） |
+| referral_code | string | 否   | 推广码                                 |
 
 **请求示例**:
 
@@ -130,9 +130,9 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| phone | string | 是 | 手机号，格式：1[3-9]xxxxxxxx |
+| 参数名 | 类型   | 必填 | 说明                         |
+| ------ | ------ | ---- | ---------------------------- |
+| phone  | string | 是   | 手机号，格式：1[3-9]xxxxxxxx |
 
 **请求示例**:
 
@@ -185,9 +185,9 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| refreshToken | string | 是 | 刷新令牌 |
+| 参数名       | 类型   | 必填 | 说明     |
+| ------------ | ------ | ---- | -------- |
+| refreshToken | string | 是   | 刷新令牌 |
 
 **请求示例**:
 
@@ -268,9 +268,9 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| jti | string | 是 | 会话ID |
+| 参数名 | 类型   | 必填 | 说明   |
+| ------ | ------ | ---- | ------ |
+| jti    | string | 是   | 会话ID |
 
 **请求示例**:
 
@@ -301,9 +301,9 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| referral_code | string | 否 | 推广码 |
+| 参数名        | 类型   | 必填 | 说明   |
+| ------------- | ------ | ---- | ------ |
+| referral_code | string | 否   | 推广码 |
 
 **成功响应**:
 
@@ -379,13 +379,13 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| toolKey | string | 是 | 工具标识，如 `ai-remove-bg` |
-| prompt | string | 否 | 提示词（文本生成工具必填） |
-| options | JSON | 否 | 生成选项，如 `{"n": 1}` |
-| metadata | JSON | 否 | 元数据，如 `{"style": "卡通"}` |
-| images | File[] | 条件 | 图片文件（某些工具必填，最多4张） |
+| 参数名   | 类型   | 必填 | 说明                              |
+| -------- | ------ | ---- | --------------------------------- |
+| toolKey  | string | 是   | 工具标识，如 `ai-remove-bg`     |
+| prompt   | string | 否   | 提示词（文本生成工具必填）        |
+| options  | JSON   | 否   | 生成选项，如 `{"n": 1}`         |
+| metadata | JSON   | 否   | 元数据，如 `{"style": "卡通"}`  |
+| images   | File[] | 条件 | 图片文件（某些工具必填，最多4张） |
 
 **成功响应**:
 
@@ -466,13 +466,13 @@ Authorization: Bearer <access_token>
 
 **查询参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| page | number | 否 | 页码，默认1 |
-| limit | number | 否 | 每页数量，默认20 |
-| toolId | string | 否 | 工具ID筛选 |
-| status | string | 否 | 状态筛选：pending/processing/completed/failed |
-| days | number | 否 | 最近天数筛选 |
+| 参数名 | 类型   | 必填 | 说明                                          |
+| ------ | ------ | ---- | --------------------------------------------- |
+| page   | number | 否   | 页码，默认1                                   |
+| limit  | number | 否   | 每页数量，默认20                              |
+| toolId | string | 否   | 工具ID筛选                                    |
+| status | string | 否   | 状态筛选：pending/processing/completed/failed |
+| days   | number | 否   | 最近天数筛选                                  |
 
 **成功响应**:
 
@@ -606,9 +606,9 @@ Authorization: Bearer <access_token>
 
 **查询参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| limit | number | 否 | 返回数量，默认50 |
+| 参数名 | 类型   | 必填 | 说明             |
+| ------ | ------ | ---- | ---------------- |
+| limit  | number | 否   | 返回数量，默认50 |
 
 **成功响应**:
 
@@ -663,10 +663,10 @@ Authorization: Bearer <access_token>
 
 **查询参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| page | number | 否 | 页码，默认1 |
-| limit | number | 否 | 每页数量，默认20 |
+| 参数名 | 类型   | 必填 | 说明             |
+| ------ | ------ | ---- | ---------------- |
+| page   | number | 否   | 页码，默认1      |
+| limit  | number | 否   | 每页数量，默认20 |
 
 **成功响应**:
 
@@ -909,10 +909,10 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| plan_id | string | 是 | 套餐ID |
-| payment_method | string | 否 | 支付方式，默认 alipay |
+| 参数名         | 类型   | 必填 | 说明                  |
+| -------------- | ------ | ---- | --------------------- |
+| plan_id        | string | 是   | 套餐ID                |
+| payment_method | string | 否   | 支付方式，默认 alipay |
 
 **请求示例**:
 
@@ -981,11 +981,11 @@ Authorization: Bearer <access_token>
 
 **查询参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| page | number | 否 | 页码，默认1 |
-| limit | number | 否 | 每页数量，默认20 |
-| status | string | 否 | 状态筛选 |
+| 参数名 | 类型   | 必填 | 说明             |
+| ------ | ------ | ---- | ---------------- |
+| page   | number | 否   | 页码，默认1      |
+| limit  | number | 否   | 每页数量，默认20 |
+| status | string | 否   | 状态筛选         |
 
 **成功响应**:
 
@@ -1050,9 +1050,9 @@ Authorization: Bearer <access_token>
 
 **查询参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| code | string | 是 | 推广码 |
+| 参数名 | 类型   | 必填 | 说明   |
+| ------ | ------ | ---- | ------ |
+| code   | string | 是   | 推广码 |
 
 **成功响应**:
 
@@ -1080,10 +1080,10 @@ Authorization: Bearer <access_token>
 
 **查询参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| category | string | 否 | 分类筛选 |
-| search | string | 否 | 搜索关键词 |
+| 参数名   | 类型   | 必填 | 说明       |
+| -------- | ------ | ---- | ---------- |
+| category | string | 否   | 分类筛选   |
+| search   | string | 否   | 搜索关键词 |
 
 **成功响应**:
 
@@ -1161,11 +1161,11 @@ Authorization: Bearer <access_token>
 
 **查询参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| tool_key | string | 否 | 工具筛选 |
-| page | number | 否 | 页码 |
-| limit | number | 否 | 每页数量 |
+| 参数名   | 类型   | 必填 | 说明     |
+| -------- | ------ | ---- | -------- |
+| tool_key | string | 否   | 工具筛选 |
+| page     | number | 否   | 页码     |
+| limit    | number | 否   | 每页数量 |
 
 **成功响应**:
 
@@ -1214,10 +1214,10 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| file | File | 是 | 图片文件 |
-| type | string | 否 | 文件类型，默认 image |
+| 参数名 | 类型   | 必填 | 说明                 |
+| ------ | ------ | ---- | -------------------- |
+| file   | File   | 是   | 图片文件             |
+| type   | string | 否   | 文件类型，默认 image |
 
 **限制**:
 
@@ -1258,12 +1258,12 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| username | string | 否 | 用户名，2-50字符 |
-| avatar | string | 否 | 头像URL |
-| gender | string | 否 | 性别：男/女/未知 |
-| business_type | string | 否 | 经营类目 |
+| 参数名        | 类型   | 必填 | 说明             |
+| ------------- | ------ | ---- | ---------------- |
+| username      | string | 否   | 用户名，2-50字符 |
+| avatar        | string | 否   | 头像URL          |
+| gender        | string | 否   | 性别：男/女/未知 |
+| business_type | string | 否   | 经营类目         |
 
 **注意**: 首次修改后30天内不能再次修改。
 
@@ -1309,12 +1309,12 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
+| 参数名   | 类型   | 必填 | 说明                           |
+| -------- | ------ | ---- | ------------------------------ |
 | username | string | 条件 | 用户名（用户名密码登录时必填） |
-| password | string | 条件 | 密码（用户名密码登录时必填） |
-| phone | string | 条件 | 手机号（验证码登录时必填） |
-| code | string | 条件 | 验证码（验证码登录时必填） |
+| password | string | 条件 | 密码（用户名密码登录时必填）   |
+| phone    | string | 条件 | 手机号（验证码登录时必填）     |
+| code     | string | 条件 | 验证码（验证码登录时必填）     |
 
 ### 10.2 获取在线用户列表
 
@@ -1324,10 +1324,10 @@ Authorization: Bearer <access_token>
 
 **查询参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| page | number | 否 | 页码 |
-| limit | number | 否 | 每页数量 |
+| 参数名 | 类型   | 必填 | 说明     |
+| ------ | ------ | ---- | -------- |
+| page   | number | 否   | 页码     |
+| limit  | number | 否   | 每页数量 |
 
 ### 10.3 获取仪表盘数据
 
@@ -1353,9 +1353,9 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| order_id | string | 是 | 订单ID |
+| 参数名   | 类型   | 必填 | 说明   |
+| -------- | ------ | ---- | ------ |
+| order_id | string | 是   | 订单ID |
 
 **成功响应**:
 
@@ -1376,9 +1376,9 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| order_id | string | 是 | 订单ID |
+| 参数名   | 类型   | 必填 | 说明   |
+| -------- | ------ | ---- | ------ |
+| order_id | string | 是   | 订单ID |
 
 **成功响应**:
 
@@ -1403,32 +1403,32 @@ Authorization: Bearer <access_token>
 
 **请求参数**:
 
-| 参数名 | 类型 | 必填 | 说明 |
-|-------|------|------|------|
-| user_id | string | 是 | 用户ID |
+| 参数名  | 类型   | 必填 | 说明   |
+| ------- | ------ | ---- | ------ |
+| user_id | string | 是   | 用户ID |
 
 ---
 
 ## 错误码说明
 
-| 错误码 | 说明 |
-|-------|------|
-| TOKEN_MISSING | Token 缺失 |
-| TOKEN_EXPIRED | Token 已过期 |
-| TOKEN_INVALID | Token 无效 |
-| INSUFFICIENT_CREDITS | 积分不足 |
-| ACCOUNT_BANNED | 账户已被封禁 |
-| NOT_FOUND | 资源不存在 |
-| PERMISSION_DENIED | 权限不足 |
-| RATE_LIMIT_EXCEEDED | 请求过于频繁 |
-| VALIDATION_ERROR | 参数验证失败 |
+| 错误码               | 说明         |
+| -------------------- | ------------ |
+| TOKEN_MISSING        | Token 缺失   |
+| TOKEN_EXPIRED        | Token 已过期 |
+| TOKEN_INVALID        | Token 无效   |
+| INSUFFICIENT_CREDITS | 积分不足     |
+| ACCOUNT_BANNED       | 账户已被封禁 |
+| NOT_FOUND            | 资源不存在   |
+| PERMISSION_DENIED    | 权限不足     |
+| RATE_LIMIT_EXCEEDED  | 请求过于频繁 |
+| VALIDATION_ERROR     | 参数验证失败 |
 
 ---
 
 ## 版本历史
 
-| 版本 | 日期 | 说明 |
-|-----|------|------|
+| 版本  | 日期       | 说明     |
+| ----- | ---------- | -------- |
 | 1.0.0 | 2025-01-06 | 初始版本 |
 
 ---
@@ -1451,4 +1451,3 @@ Authorization: Bearer <access_token>
 - `active`: 有效
 - `expired`: 已过期
 - `cancelled`: 已取消
-

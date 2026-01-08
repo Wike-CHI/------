@@ -1,44 +1,44 @@
-# 脑洞AI 部署指南
+# Kairos 部署指南
 
 ## 项目结构
 
 ```
-naodong-deploy/
+kairos-deploy/
 ├── docker-compose.yml          # Docker Compose 配置文件
 ├── nginx/                      # Nginx 配置目录
-│   ├── naodong-app.conf       # 前端应用配置
-│   └── naodong-admin.conf     # 管理后台配置
+│   ├── kairos-app.conf       # 前端应用配置
+│   └── kairos-admin.conf     # 管理后台配置
 ├── ssl/                        # SSL 证书目录
-│   ├── ainaodong.cn.crt
-│   ├── ainaodong.cn.key
-│   ├── admin.ainaodong.cn.crt
-│   └── admin.ainaodong.cn.key
-├── naodong-app/               # 前端应用
+│   ├── kairos.xingjuai.icu.crt
+│   ├── kairos.xingjuai.icu.key
+│   ├── admin.kairos.xingjuai.icu.crt
+│   └── admin.kairos.xingjuai.icu.key
+├── kairos-app/               # 前端应用
 │   └── dist/                  # 打包后的文件
-├── naodong-admin/             # 管理后台
+├── kairos-admin/             # 管理后台
 │   └── dist/                  # 打包后的文件
-└── naodong-backend/           # 后端源码
+└── kairos-backend/           # 后端源码
 ```
 
 ## 服务说明
 
-### 1. naodong-app (前端应用)
-- **域名**: ainaodong.cn
+### 1. kairos-app (前端应用)
+- **域名**: kairos.xingjuai.icu
 - **端口**: 80 (HTTP), 443 (HTTPS)
 - **用途**: 放置打包后的前端应用 dist 文件
 
-### 2. naodong-admin (管理后台)
-- **域名**: admin.ainaodong.cn
+### 2. kairos-admin (管理后台)
+- **域名**: admin.kairos.xingjuai.icu
 - **端口**: 8080 (HTTP), 8443 (HTTPS)
 - **用途**: 放置打包后的管理后台 dist 文件
 
-### 3. naodong-backend (后端服务)
+### 3. kairos-backend (后端服务)
 - **端口**: 3000
 - **用途**: Node.js 后端应用源码
 
 ### 4. MongoDB
 - **端口**: 27017
-- **数据库**: naodongAI
+- **数据库**: kairos
 
 ### 5. Redis
 - **端口**: 6379
@@ -51,12 +51,12 @@ naodong-deploy/
 
 ```bash
 # 主域名证书
-ssl/ainaodong.cn.crt
-ssl/ainaodong.cn.key
+ssl/kairos.xingjuai.icu.crt
+ssl/kairos.xingjuai.icu.key
 
 # 管理后台证书
-ssl/admin.ainaodong.cn.crt
-ssl/admin.ainaodong.cn.key
+ssl/admin.kairos.xingjuai.icu.crt
+ssl/admin.kairos.xingjuai.icu.key
 ```
 
 如果没有 SSL 证书，可以：
@@ -69,18 +69,18 @@ ssl/admin.ainaodong.cn.key
 
 ```bash
 # 前端应用
-cp -r /path/to/naodong-app/dist/* ./naodong-app/dist/
+cp -r /path/to/kairos-app/dist/* ./kairos-app/dist/
 
 # 管理后台
-cp -r /path/to/naodong-admin/dist/* ./naodong-admin/dist/
+cp -r /path/to/kairos-admin/dist/* ./kairos-admin/dist/
 ```
 
 ### 3. 部署后端应用
 
-将后端源码复制到 `naodong-backend/` 目录：
+将后端源码复制到 `kairos-backend/` 目录：
 
 ```bash
-cp -r /path/to/backend/* ./naodong-backend/
+cp -r /path/to/backend/* ./kairos-backend/
 ```
 
 确保后端目录包含：
@@ -125,28 +125,28 @@ docker-compose down -v
 确保域名已正确配置 DNS 记录：
 
 ```
-A     ainaodong.cn              -> 服务器IP
-A     www.ainaodong.cn          -> 服务器IP
-A     admin.ainaodong.cn        -> 服务器IP
+A     kairos.xingjuai.icu       -> 服务器IP
+A     www.kairos.xingjuai.icu   -> 服务器IP
+A     admin.kairos.xingjuai.icu -> 服务器IP
 ```
 
 ## 常用命令
 
 ```bash
 # 重启某个服务
-docker-compose restart naodong-app
+docker-compose restart kairos-app
 
 # 查看某个服务的日志
-docker-compose logs -f naodong-backend
+docker-compose logs -f kairos-backend
 
 # 进入容器
-docker exec -it naodong-backend sh
+docker exec -it kairos-backend sh
 
 # 重新构建并启动
 docker-compose up -d --build
 
 # 更新前端文件后重启 nginx
-docker-compose restart naodong-app naodong-admin
+docker-compose restart kairos-app kairos-admin
 ```
 
 ## 注意事项
@@ -162,13 +162,13 @@ docker-compose restart naodong-app naodong-admin
 ### 前端无法访问
 - 检查 dist 文件是否正确复制
 - 检查 nginx 配置是否正确
-- 查看 nginx 日志：`docker-compose logs naodong-app`
+- 查看 nginx 日志：`docker-compose logs kairos-app`
 
 ### 后端无法启动
-- 检查依赖是否安装：`docker exec -it naodong-backend npm install`
+- 检查依赖是否安装：`docker exec -it kairos-backend npm install`
 - 检查环境变量配置
-- 查看后端日志：`docker-compose logs naodong-backend`
+- 查看后端日志：`docker-compose logs kairos-backend`
 
 ### 数据库连接失败
 - 检查 MongoDB 是否正常运行：`docker-compose ps`
-- 检查网络配置：`docker network inspect naodong-deploy_naodongai-network`
+- 检查网络配置：`docker network inspect kairos-deploy_kairos-network`

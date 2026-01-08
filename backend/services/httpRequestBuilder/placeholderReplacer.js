@@ -241,17 +241,17 @@ function replacePlaceholders(obj, params, paramMappings, apiKey = null) {
       if (businessValue.startsWith('/') && !businessValue.startsWith('http://') && !businessValue.startsWith('https://')) {
         // 生成完整的公网URL
         // 优先级：PUBLIC_API_URL（用于外部API访问的公开地址） > API_BASE_URL > VITE_API_URL > 生产环境默认值
-        // 使用 ainaodong.cn 域名（nginx已配置 /uploads/ location，可以访问）
-        const apiBaseUrl = process.env.PUBLIC_API_URL || 
-          process.env.API_BASE_URL || 
-          process.env.VITE_API_URL || 
-          (process.env.NODE_ENV === 'production' 
-            ? 'https://ainaodong.cn' 
-            : 'https://ainaodong.cn'); // 使用 ainaodong.cn，确保外部API能访问
+        // 使用 kairos.xingjuai.icu 域名（nginx已配置 /uploads/ location，可以访问）
+        const apiBaseUrl = process.env.PUBLIC_API_URL ||
+          process.env.API_BASE_URL ||
+          process.env.VITE_API_URL ||
+          (process.env.NODE_ENV === 'production'
+            ? 'https://kairos.xingjuai.icu'
+            : 'https://kairos.xingjuai.icu'); // 使用 kairos.xingjuai.icu，确保外部API能访问
 
         // 显式提醒：使用了默认域名，管理员未配置 PUBLIC/API/VITE
         if (!process.env.PUBLIC_API_URL && !process.env.API_BASE_URL && !process.env.VITE_API_URL) {
-          console.warn(`⚠️ [URL转换] 未配置 PUBLIC_API_URL/API_BASE_URL/VITE_API_URL，已使用默认域名 https://ainaodong.cn 生成 ${business_param}`);
+          console.warn(`⚠️ [URL转换] 未配置 PUBLIC_API_URL/API_BASE_URL/VITE_API_URL，已使用默认域名 https://kairos.xingjuai.icu 生成 ${business_param}`);
         }
         
         businessValue = `${apiBaseUrl}${businessValue}`;

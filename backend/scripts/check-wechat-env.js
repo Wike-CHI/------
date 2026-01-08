@@ -163,7 +163,7 @@ function main() {
       if (firstLine.includes('path')) {
         console.log('⚠️  指定了路径，需要检查具体路径');
       } else {
-        console.log('✅ 使用默认配置，会加载: naodong-backend/.env');
+        console.log('✅ 使用默认配置，会加载: kairos-backend/.env');
       }
     }
   }

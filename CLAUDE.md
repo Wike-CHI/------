@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**脑洞 AI (Naodong AI)** - E-commerce product image generation platform with a Node.js backend API and frontend directory (currently empty, pending development).
+**美丽发生 (Kairos)** - E-commerce product image generation platform with a Node.js backend API and frontend directory (currently empty, pending development).
 
 ## Development Commands
 

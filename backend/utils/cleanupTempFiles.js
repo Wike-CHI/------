@@ -13,7 +13,7 @@ const path = require('path');
  */
 const cleanupTempFiles = (maxAgeHours = 0.25) => {
   const baseDir = process.env.NODE_ENV === 'production'
-    ? '/www/wwwroot/naodong-backend/uploads/temp'
+    ? '/www/wwwroot/kairos-backend/uploads/temp'
     : path.join(__dirname, '..', 'uploads', 'temp');
   
   if (!fs.existsSync(baseDir)) {

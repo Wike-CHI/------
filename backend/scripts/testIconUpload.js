@@ -13,7 +13,7 @@ require('dotenv').config({ path: require('path').resolve(__dirname, '..', '.env'
 async function testIconUpload() {
   try {
     // 连接数据库
-    const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongAI';
+    const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos';
     await mongoose.connect(mongoUri);
     console.log('✅ 数据库连接成功');
 

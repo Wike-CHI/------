@@ -18,7 +18,7 @@ app.use(express.urlencoded({ extended: true }))
 
 // 基础路由
 app.get('/', (req, res) => {
-  res.json({ message: '脑洞AI后端服务运行中', version: '1.0.0' })
+  res.json({ message: '美丽发生后端服务运行中', version: '1.0.0' })
 })
 
 // API路由

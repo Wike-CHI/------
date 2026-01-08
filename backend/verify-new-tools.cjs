@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const AiTool = require('./models/AiTool');
 
 // MongoDB连接配置
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongAI';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos';
 
 async function verifyNewTools() {
   console.log('🔍 验证新增的5个工具配置...\n');

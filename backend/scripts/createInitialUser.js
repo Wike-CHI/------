@@ -5,7 +5,7 @@ require('dotenv').config({ path: require('path').resolve(__dirname, '..', '.env'
 // 连接数据库
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai', {
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos', {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     });

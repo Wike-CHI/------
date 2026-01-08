@@ -6,7 +6,7 @@ require('dotenv').config({ path: require('path').resolve(__dirname, '..', '.env'
 const connectDB = async () => {
   try {
     // 使用真实的MongoDB数据库（优先使用环境变量，支持云服务器连接）
-    const connectionString = process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai';
+    const connectionString = process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos';
     
     // 判断是否为云服务器（通过连接字符串中是否包含 @ 符号来判断）
     const isCloudServer = connectionString.includes('@');

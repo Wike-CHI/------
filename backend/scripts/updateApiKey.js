@@ -14,7 +14,7 @@ const NEW_API_KEY = 'sk-SgNtycYWtxe9KGY3Ff0fF4117fFf4d678284E66368042b3c';
 
 async function updateApiKey() {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai');
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos');
     console.log('✅ MongoDB 连接成功\n');
 
     // 获取或创建管理员用户

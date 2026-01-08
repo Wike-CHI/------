@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-echo "🚀 Starting Naodong Backend..."
+echo "🚀 Starting Kairos Backend..."
 
 # 等待 MongoDB 就绪
 echo "⏳ Waiting for MongoDB..."

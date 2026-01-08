@@ -256,9 +256,9 @@ class ScheduledTaskService {
       // 1. 先删除图片文件
       let deletedFilesCount = 0;
       // 使用环境变量 GENERATED_DIR 配置路径（最灵活），如果没有设置则根据 NODE_ENV 自动判断
-      const generatedDir = process.env.GENERATED_DIR || 
-        (process.env.NODE_ENV === 'production' 
-          ? '/www/wwwroot/naodong-backend/generated'
+      const generatedDir = process.env.GENERATED_DIR ||
+        (process.env.NODE_ENV === 'production'
+          ? '/www/wwwroot/kairos-backend/generated'
           : path.join(__dirname, '..', 'generated'));
       
       console.log(`📁 图片存储目录: ${generatedDir}`);

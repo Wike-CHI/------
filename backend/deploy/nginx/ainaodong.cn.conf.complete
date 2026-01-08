@@ -3,19 +3,19 @@ server {
     listen 443 ssl;
     listen 443 quic;
     http2 on;
-    server_name ainaodong.cn;
+    server_name kairos.xingjuai.icu;
     index index.php index.html index.htm default.php default.htm default.html;
-    root /www/wwwroot/ainaodong.cn;
+    root /www/wwwroot/kairos.xingjuai.icu;
 
     #CERT-APPLY-CHECK--START
-    include /www/server/panel/vhost/nginx/well-known/ainaodong.cn.conf;
+    include /www/server/panel/vhost/nginx/well-known/kairos.xingjuai.icu.conf;
     #CERT-APPLY-CHECK--END
-    include /www/server/panel/vhost/nginx/extension/ainaodong.cn/*.conf;
+    include /www/server/panel/vhost/nginx/extension/kairos.xingjuai.icu/*.conf;
 
     #SSL-START SSL相关配置，请勿删除或修改下一行带注释的404规则
     #error_page 404/404.html;
-    ssl_certificate    /www/server/panel/vhost/cert/ainaodong.cn/fullchain.pem;
-    ssl_certificate_key    /www/server/panel/vhost/cert/ainaodong.cn/privkey.pem;
+    ssl_certificate    /www/server/panel/vhost/cert/kairos.xingjuai.icu/fullchain.pem;
+    ssl_certificate_key    /www/server/panel/vhost/cert/kairos.xingjuai.icu/privkey.pem;
     ssl_protocols TLSv1.1 TLSv1.2 TLSv1.3;
     ssl_ciphers EECDH+CHACHA20:EECDH+CHACHA20-draft:EECDH+AES128:RSA+AES128:EECDH+AES256:RSA+AES256:EECDH+3DES:RSA+3DES:!MD5;
     ssl_prefer_server_ciphers on;
@@ -34,7 +34,7 @@ server {
 
     # ========== 核心：AI生成图片路径映射 ==========
     location ^~ /generated/ {
-        alias /www/wwwroot/naodong-backend/generated/;
+        alias /www/wwwroot/kairos-backend/generated/;
         if ($request_method = 'OPTIONS') {
             add_header Access-Control-Allow-Origin * always;
             add_header Access-Control-Allow-Methods "GET, HEAD, OPTIONS" always;
@@ -55,7 +55,7 @@ server {
 
     # ========== 其他上传文件访问配置（非占位图） ==========
     location ^~ /uploads/ {
-        root /www/wwwroot/naodong-backend;
+        root /www/wwwroot/kairos-backend;
         expires 7d;
         add_header Cache-Control "public, immutable" always;
         add_header Access-Control-Allow-Origin * always;
@@ -143,10 +143,10 @@ server {
     #PHP-INFO-END
 
     #REWRITE-START
-    include /www/server/panel/vhost/rewrite/ainaodong.cn.conf;
+    include /www/server/panel/vhost/rewrite/kairos.xingjuai.icu.conf;
     #REWRITE-END
 
-    access_log  /www/wwwlogs/ainaodong.cn.log;
-    error_log  /www/wwwlogs/ainaodong.cn.error.log;
+    access_log  /www/wwwlogs/kairos.xingjuai.icu.log;
+    error_log  /www/wwwlogs/kairos.xingjuai.icu.error.log;
 }
 

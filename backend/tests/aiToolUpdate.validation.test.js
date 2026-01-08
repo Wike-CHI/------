@@ -70,7 +70,7 @@ async function testValidation() {
   // 测试2：测试数据库更新
   console.log(`\n${colors.bright}2. 测试数据库更新${colors.reset}`);
   try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongAI');
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos');
     console.log('✅ 数据库连接成功');
     
     // 查找一个工具进行测试

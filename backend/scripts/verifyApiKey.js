@@ -11,7 +11,7 @@ const EXPECTED_KEY = 'sk-SgNtycYWtxe9KGY3Ff0fF4117fFf4d678284E66368042b3c';
 
 async function verifyApiKey() {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai');
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos');
     console.log('✅ MongoDB 连接成功\n');
 
     // 1. 检查数据库中的密钥

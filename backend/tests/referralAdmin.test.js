@@ -14,7 +14,7 @@ const logger = require('../utils/logger');
 
 // 测试配置
 const TEST_CONFIG = {
-  MONGODB_URI: process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongAI'
+  MONGODB_URI: process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos'
 };
 
 // 模拟请求和响应对象

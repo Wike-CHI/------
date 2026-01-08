@@ -17,7 +17,7 @@ const getTempUploadDir = (userId) => {
   const dateDir = now.toISOString().slice(0, 10).replace(/-/g, ''); // YYYYMMDD格式
   
   const baseDir = process.env.NODE_ENV === 'production'
-    ? '/www/wwwroot/naodong-backend/uploads/temp'
+    ? '/www/wwwroot/kairos-backend/uploads/temp'
     : path.join(__dirname, '..', 'uploads', 'temp');
   
   // 按用户ID分目录存储，确保用户间文件隔离

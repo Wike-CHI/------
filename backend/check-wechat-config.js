@@ -47,7 +47,7 @@ requiredEnvVars.forEach(varName => {
 });
 
 console.log('\n📝 配置说明:\n');
-console.log('请在 naodong-backend/.env 文件中添加以下配置:');
+console.log('请在 kairos-backend/.env 文件中添加以下配置:');
 console.log('');
 requiredEnvVars.forEach(varName => {
   console.log(`${varName}=${expectedConfig[varName]}`);
@@ -55,7 +55,7 @@ requiredEnvVars.forEach(varName => {
 
 console.log('\n📡 服务器URL配置:\n');
 console.log('微信公众号后台服务器URL应设置为:');
-console.log('https://ainaodong.cn/api/wechat-mp/message');
+console.log('https://kairos.xingjuai.icu/api/wechat-mp/message');
 console.log('');
 
 if (allConfigured) {

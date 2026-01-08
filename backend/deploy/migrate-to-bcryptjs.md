@@ -27,7 +27,7 @@
 ### 步骤 3: 在本地重新安装依赖
 
 ```bash
-cd naodong-backend
+cd kairos-backend
 npm uninstall bcrypt
 npm install bcryptjs
 ```
@@ -46,7 +46,7 @@ node -e "const bcrypt = require('bcryptjs'); bcrypt.hash('test', 10).then(h => c
 ### 步骤 6: 在服务器上验证
 
 ```bash
-cd /www/wwwroot/naodong-backend
+cd /www/wwwroot/kairos-backend
 node -e "const bcrypt = require('bcryptjs'); bcrypt.hash('test', 10).then(h => console.log('✅ bcryptjs 正常:', h.substring(0, 20)));"
 ```
 

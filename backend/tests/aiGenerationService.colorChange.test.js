@@ -17,7 +17,7 @@ describe('商品换色生成服务 - 数据库配置测试', () => {
 
   beforeAll(async () => {
     // 连接数据库
-    const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongAI';
+    const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos';
     await mongoose.connect(MONGODB_URI, {
       useNewUrlParser: true,
       useUnifiedTopology: true

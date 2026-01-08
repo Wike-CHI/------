@@ -181,7 +181,7 @@ async function main() {
     
     console.log('\n🔧 建议的解决步骤：');
     console.log('   1. 确认API密钥有效性');
-    console.log('   2. 查看后端详细日志：pm2 logs naodong-backend');
+    console.log('   2. 查看后端详细日志：pm2 logs kairos-backend');
     console.log('   3. 测试API密钥：使用postman或curl直接调用AI服务');
     console.log('   4. 联系API服务商确认配额和限制');
     

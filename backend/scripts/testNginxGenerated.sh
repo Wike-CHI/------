@@ -8,7 +8,7 @@ echo "测试 Nginx generated 路径配置"
 echo "=========================================="
 
 # 测试文件路径
-TEST_FILE="/www/wwwroot/naodong-backend/generated/20251128/test.png"
+TEST_FILE="/www/wwwroot/kairos-backend/generated/20251128/test.png"
 TEST_DATE="20251128"
 
 echo "1. 检查文件是否存在:"
@@ -19,25 +19,25 @@ else
     echo "   ❌ 文件不存在: $TEST_FILE"
     echo ""
     echo "   检查目录内容:"
-    DATE_DIR="/www/wwwroot/naodong-backend/generated/$TEST_DATE"
+    DATE_DIR="/www/wwwroot/kairos-backend/generated/$TEST_DATE"
     if [ -d "$DATE_DIR" ]; then
         echo "   目录存在，文件列表:"
         ls -lh "$DATE_DIR" | head -10
     else
         echo "   目录不存在: $DATE_DIR"
         echo "   可用的日期目录:"
-        ls -d /www/wwwroot/naodong-backend/generated/*/ 2>/dev/null | head -5
+        ls -d /www/wwwroot/kairos-backend/generated/*/ 2>/dev/null | head -5
     fi
 fi
 echo ""
 
 echo "2. 检查 Nginx 配置:"
-NGINX_CONF="/etc/nginx/sites-enabled/ainaodong.cn"
+NGINX_CONF="/etc/nginx/sites-enabled/kairos.xingjuai.icu"
 if [ ! -f "$NGINX_CONF" ]; then
-    NGINX_CONF="/etc/nginx/conf.d/ainaodong.cn.conf"
+    NGINX_CONF="/etc/nginx/conf.d/kairos.xingjuai.icu.conf"
 fi
 if [ ! -f "$NGINX_CONF" ]; then
-    NGINX_CONF="/www/server/panel/vhost/nginx/ainaodong.cn.conf"
+    NGINX_CONF="/www/server/panel/vhost/nginx/kairos.xingjuai.icu.conf"
 fi
 
 if [ -f "$NGINX_CONF" ]; then
@@ -90,7 +90,7 @@ if [ -d "$DATE_DIR" ]; then
         
         # 测试 URL 访问
         if command -v curl &> /dev/null; then
-            TEST_URL="https://ainaodong.cn/generated/$TEST_DATE/$ACTUAL_FILENAME"
+            TEST_URL="https://kairos.xingjuai.icu/generated/$TEST_DATE/$ACTUAL_FILENAME"
             echo "   测试 URL: $TEST_URL"
             RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" "$TEST_URL" 2>/dev/null)
             if [ "$RESPONSE" = "200" ]; then

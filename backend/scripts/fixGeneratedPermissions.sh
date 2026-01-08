@@ -3,7 +3,7 @@
 # 修复 generated 目录和文件的权限
 # 确保 Nginx 可以正确访问图片文件
 
-GENERATED_DIR="/www/wwwroot/naodong-backend/generated"
+GENERATED_DIR="/www/wwwroot/kairos-backend/generated"
 
 echo "=========================================="
 echo "修复 generated 目录权限"

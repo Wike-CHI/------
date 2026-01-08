@@ -38,6 +38,6 @@ if (process.env.MONGODB_URI) {
     console.log('\n❓ 未知的 MongoDB 配置');
   }
 } else {
-  console.log('\n❌ MONGODB_URI 未设置，将使用默认值: mongodb://localhost:27017/naodongai');
+  console.log('\n❌ MONGODB_URI 未设置，将使用默认值: mongodb://localhost:27017/kairos');
 }
 

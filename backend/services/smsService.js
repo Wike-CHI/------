@@ -13,7 +13,7 @@ class SMSService {
     // 从环境变量获取配置
     this.accessKeyId = process.env.ALIBABA_ACCESS_KEY_ID;
     this.accessKeySecret = process.env.ALIBABA_ACCESS_KEY_SECRET;
-    this.signName = process.env.ALIBABA_SMS_SIGN_NAME || '脑洞AI';
+    this.signName = process.env.ALIBABA_SMS_SIGN_NAME || '美丽发生';
     this.templateCode = process.env.ALIBABA_SMS_TEMPLATE_CODE;
 
     // 初始化阿里云SMS客户端（仅在配置存在时）

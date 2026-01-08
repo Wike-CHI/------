@@ -60,5 +60,5 @@ node_modules/
 /generated/*
 
 # 前端打包文件
-deploy/naodong-app/dist/*
-deploy/naodong-admin/dist/*
+deploy/kairos-app/dist/*
+deploy/kairos-admin/dist/*

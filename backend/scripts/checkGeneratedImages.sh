@@ -3,7 +3,7 @@
 # 检查 generated 目录中的图片文件权限和路径
 # 用于排查图片加载失败问题
 
-GENERATED_DIR="/www/wwwroot/naodong-backend/generated"
+GENERATED_DIR="/www/wwwroot/kairos-backend/generated"
 
 echo "=========================================="
 echo "检查 generated 目录权限和文件"

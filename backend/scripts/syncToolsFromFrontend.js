@@ -287,7 +287,7 @@ const toolConfigs = {
 async function syncToolsFromFrontend() {
   try {
     // 连接数据库
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai');
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos');
     console.log('✅ MongoDB 连接成功');
 
     // 获取所有后端工具

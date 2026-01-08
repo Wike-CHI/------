@@ -41,7 +41,7 @@ echo ""
 # 设置测试环境变量
 export NODE_ENV=test
 export JWT_SECRET=${JWT_SECRET:-"test-secret-key"}
-export MONGODB_URI=${TEST_MONGODB_URI:-"mongodb://localhost:27017/naodongai_test"}
+export MONGODB_URI=${TEST_MONGODB_URI:-"mongodb://localhost:27017/kairos_test"}
 
 # 运行测试
 echo "执行测试: backend/tests/promptTemplate.test.js"

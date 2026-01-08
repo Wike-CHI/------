@@ -14,7 +14,7 @@ const DEFAULT_API_ENDPOINT = 'https://aihubmix.com/v1/chat/completions';
 async function updateToolsApiEndpoint() {
   try {
     // 连接数据库
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai');
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos');
     console.log('✅ MongoDB 连接成功\n');
 
     // 获取所有工具

@@ -10,7 +10,7 @@ const { isProduction, isDebugMode } = require('./constants');
 
 /**
  * 从文件系统路径生成公开URL
- * @param {string} filePath - 文件系统路径（如：/www/wwwroot/naodong-backend/uploads/temp/用户ID/YYYYMMDD/filename.jpg）
+ * @param {string} filePath - 文件系统路径（如：/www/wwwroot/kairos-backend/uploads/temp/用户ID/YYYYMMDD/filename.jpg）
  * @returns {string} 公开URL（如：/uploads/temp/用户ID/YYYYMMDD/filename.jpg）
  */
 const getPublicUrlFromPath = (filePath) => {

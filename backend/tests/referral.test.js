@@ -13,7 +13,7 @@ const logger = require('../utils/logger');
 
 // 测试配置
 const TEST_CONFIG = {
-  MONGODB_URI: process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongAI',
+  MONGODB_URI: process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos',
   TEST_PHONE_1: '13800000001',
   TEST_PHONE_2: '13800000002'
 };

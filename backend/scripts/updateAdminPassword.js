@@ -14,7 +14,7 @@ const AdminUser = require('../models/AdminUser');
 async function updateAdminPassword() {
   try {
     // 连接数据库
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongai');
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos');
     console.log('✅ MongoDB 连接成功');
 
     // 从命令行参数读取

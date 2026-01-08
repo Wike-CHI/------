@@ -40,7 +40,7 @@ if (WECHAT_MP_APP_ID === CORRECT_APP_ID) {
   console.log('⚠️  发现配置问题，请检查以下配置:\n');
   
   if (WECHAT_MP_APP_ID !== CORRECT_APP_ID) {
-    console.log('请在 naodong-backend/.env 文件中设置:');
+    console.log('请在 kairos-backend/.env 文件中设置:');
     console.log(`WECHAT_MP_APP_ID=${CORRECT_APP_ID}`);
     console.log('');
   }

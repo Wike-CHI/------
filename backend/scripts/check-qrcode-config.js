@@ -46,7 +46,7 @@ console.log('');
 console.log('📱 二维码创建逻辑:\n');
 console.log('二维码创建使用的配置:');
 console.log(`   - AppID: ${WECHAT_MP_APP_ID || '未配置（将导致创建失败）'}`);
-console.log(`   - Redirect URI: ${WECHAT_REDIRECT_URI || 'https://ainaodong.cn/api/wechat-mp/message（默认值）'}`);
+console.log(`   - Redirect URI: ${WECHAT_REDIRECT_URI || 'https://kairos.xingjuai.icu/api/wechat-mp/message（默认值）'}`);
 console.log('');
 
 // 验证二维码 URL 格式（公众号网页授权）
@@ -73,7 +73,7 @@ console.log('📝 配置说明:\n');
 console.log('二维码创建需要以下配置:');
 console.log('1. WECHAT_MP_APP_ID - 微信公众号的 AppID（用于公众号网页授权）');
 console.log('2. WECHAT_MP_APP_SECRET - 微信公众号的 AppSecret');
-console.log('3. WECHAT_REDIRECT_URI - 回调地址（生产环境应使用 HTTPS，默认: https://ainaodong.cn/api/wechat-mp/message）');
+console.log('3. WECHAT_REDIRECT_URI - 回调地址（生产环境应使用 HTTPS，默认: https://kairos.xingjuai.icu/api/wechat-mp/message）');
 console.log('');
 
 // 检查配置完整性

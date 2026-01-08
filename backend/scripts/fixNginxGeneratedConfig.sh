@@ -3,9 +3,9 @@
 # 修复 Nginx 配置，确保 /generated/ location 正确配置
 # 将 deploy/nginx/nginx.conf 中的 /generated/ location 添加到实际配置文件中
 
-NGINX_CONF="/www/server/panel/vhost/nginx/ainaodong.cn.conf"
+NGINX_CONF="/www/server/panel/vhost/nginx/kairos.xingjuai.icu.conf"
 BACKUP_CONF="${NGINX_CONF}.backup.$(date +%Y%m%d_%H%M%S)"
-PROJECT_DIR="/www/wwwroot/naodong-backend"
+PROJECT_DIR="/www/wwwroot/kairos-backend"
 
 echo "=========================================="
 echo "修复 Nginx /generated/ location 配置"
@@ -72,10 +72,10 @@ echo ""
 # 生成 /generated/ location 配置
 GENERATED_CONFIG="    # 生成文件静态服务（AI 生成的图片等）
     # 使用 root 而不是 alias，确保 try_files 正常工作
-    # 访问 /generated/20251128/file.png 时，会在 /www/wwwroot/naodong-backend/generated/20251128/file.png 查找
+    # 访问 /generated/20251128/file.png 时，会在 /www/wwwroot/kairos-backend/generated/20251128/file.png 查找
     # 使用 ^~ 前缀确保最高优先级，不会被 location / 捕获
     location ^~ /generated/ {
-        root /www/wwwroot/naodong-backend;
+        root /www/wwwroot/kairos-backend;
         
         # 处理 OPTIONS 预检请求（必须在 try_files 之前）
         if (\$request_method = 'OPTIONS') {
@@ -123,7 +123,7 @@ if sudo nginx -t 2>&1 | grep -q "syntax is ok"; then
     echo "=========================================="
     echo "1. 检查配置是否正确: sudo nginx -t"
     echo "2. 重新加载 Nginx: sudo nginx -s reload"
-    echo "3. 测试访问: curl -I https://ainaodong.cn/generated/20251128/实际文件名.png"
+    echo "3. 测试访问: curl -I https://kairos.xingjuai.icu/generated/20251128/实际文件名.png"
     echo ""
 else
     echo "   ❌ Nginx 配置语法错误:"

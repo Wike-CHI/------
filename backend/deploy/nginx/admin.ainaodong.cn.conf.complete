@@ -3,19 +3,19 @@ server {
     listen 443 ssl;
     listen 443 quic;
     http2 on;
-    server_name admin.ainaodong.cn;
+    server_name admin.kairos.xingjuai.icu;
     index index.php index.html index.htm default.php default.htm default.html;
-    root /www/wwwroot/admin.ainaodong.cn;
+    root /www/wwwroot/admin.kairos.xingjuai.icu;
 
     #CERT-APPLY-CHECK--START
-    include /www/server/panel/vhost/nginx/well-known/admin.ainaodong.cn.conf;
+    include /www/server/panel/vhost/nginx/well-known/admin.kairos.xingjuai.icu.conf;
     #CERT-APPLY-CHECK--END
-    include /www/server/panel/vhost/nginx/extension/admin.ainaodong.cn/*.conf;
+    include /www/server/panel/vhost/nginx/extension/admin.kairos.xingjuai.icu/*.conf;
 
     #SSL-START SSL相关配置，请勿删除或修改下一行带注释的404规则
     #error_page 404/404.html; # 补回该注释，满足面板检测要求
-    ssl_certificate    /www/server/panel/vhost/cert/admin.ainaodong.cn/fullchain.pem;
-    ssl_certificate_key    /www/server/panel/vhost/cert/admin.ainaodong.cn/privkey.pem;
+    ssl_certificate    /www/server/panel/vhost/cert/admin.kairos.xingjuai.icu/fullchain.pem;
+    ssl_certificate_key    /www/server/panel/vhost/cert/admin.kairos.xingjuai.icu/privkey.pem;
     ssl_protocols TLSv1.1 TLSv1.2 TLSv1.3;
     ssl_ciphers EECDH+CHACHA20:EECDH+CHACHA20-draft:EECDH+AES128:RSA+AES128:EECDH+AES256:RSA+AES256:EECDH+3DES:RSA+3DES:!MD5;
     ssl_prefer_server_ciphers on;
@@ -62,7 +62,7 @@ server {
     }
 
     # ========== 核心修复3：注释掉可能包含localhost的反向代理规则 ==========
-    # include /www/server/panel/vhost/nginx/proxy/admin.ainaodong.cn/*.conf;
+    # include /www/server/panel/vhost/nginx/proxy/admin.kairos.xingjuai.icu/*.conf;
 
     # 清理缓存规则
     location ~ /purge(/.*) {
@@ -135,7 +135,7 @@ server {
         proxy_pass_request_headers on;
     }
 
-    access_log  /www/wwwlogs/admin.ainaodong.cn.log;
-    error_log  /www/wwwlogs/admin.ainaodong.cn.error.log;
+    access_log  /www/wwwlogs/admin.kairos.xingjuai.icu.log;
+    error_log  /www/wwwlogs/admin.kairos.xingjuai.icu.error.log;
 }
 

@@ -4,7 +4,7 @@ const CreditRecord = require('../models/CreditRecord');
 
 async function checkAllUsers() {
   try {
-    await mongoose.connect('mongodb://localhost:27017/naodongAI');
+    await mongoose.connect('mongodb://localhost:27017/kairos');
     
     console.log('✅ 数据库连接成功');
     

@@ -336,7 +336,7 @@ const generateAIImage = async ({ toolKey, userId, body, files, aiToolDoc }) => {
           // 生成完整的API基础URL
           // 优先级：PUBLIC_API_URL（用于外部API访问的公开地址） > API_BASE_URL > VITE_API_URL > 生产环境默认值
           // 注意：如果图片URL需要被外部API访问（如阿里云API），必须使用公网可访问的地址
-          // 优化：使用缓存的环境变量（注意：这里需要使用 ainaodong.cn 而不是 api.ainaodong.cn，确保外部API能访问）
+          // 优化：使用缓存的环境变量（注意：这里需要使用 kairos.xingjuai.icu 而不是 api.kairos.xingjuai.icu，确保外部API能访问）
           const apiBaseUrl = PUBLIC_FILE_URL;
           
           // 并发处理所有图片
@@ -411,7 +411,7 @@ const generateAIImage = async ({ toolKey, userId, body, files, aiToolDoc }) => {
                 // 生成完整的公开URL（包含域名）
                 // 优先级：PUBLIC_API_URL（用于外部API访问的公开地址） > API_BASE_URL > VITE_API_URL > 生产环境默认值
                 // 注意：如果图片URL需要被外部API访问（如阿里云API），必须使用公网可访问的地址
-                // 优化：使用缓存的环境变量（注意：这里需要使用 ainaodong.cn 而不是 api.ainaodong.cn，确保外部API能访问）
+                // 优化：使用缓存的环境变量（注意：这里需要使用 kairos.xingjuai.icu 而不是 api.kairos.xingjuai.icu，确保外部API能访问）
                 const apiBaseUrl = PUBLIC_FILE_URL;
                 const fullPublicUrl = `${apiBaseUrl}${savedImage.publicUrl}`;
                 

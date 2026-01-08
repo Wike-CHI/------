@@ -7,7 +7,7 @@ const mongoose = require('mongoose');
 // 统一加载环境变量：使用绝对路径指向项目根目录的 .env 文件
 require('dotenv').config({ path: require('path').resolve(__dirname, '..', '.env') });
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/naodongAI';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/kairos';
 
 async function removeIdentifierUniqueIndex() {
   try {
