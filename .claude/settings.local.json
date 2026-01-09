@@ -2,7 +2,19 @@
   "permissions": {
     "allow": [
       "Skill(ui-ux-pro-max)",
-      "Bash(python3:*)"
+      "Bash(python3:*)",
+      "Bash(pip install:*)",
+      "Bash(playwright install:*)",
+      "mcp__playwright__browser_navigate",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_click",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_close",
+      "Bash(mkdir:*)",
+      "Bash(powershell:*)",
+      "Bash(npm install)",
+      "Bash(npm run build)",
+      "Bash(npm install -D less)"
     ]
   }
 }
