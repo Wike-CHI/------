@@ -14,8 +14,8 @@ const { validate } = require('./middleware/dataValidation');
 const { startCleanupTask } = require('./utils/cleanupTempFiles');
 
 const app = express();
-// 固定端口：10015（不允许环境变量覆盖，确保前端连接稳定）
-const PORT = 10015;
+// 端口配置：优先使用 USED_PORT（来自端口检测脚本），否则使用 PORT 环境变量
+const PORT = parseInt(process.env.USED_PORT || process.env.PORT || '10015', 10);
 
 const FRONTEND_ORIGINS = [
   process.env.FRONTEND_URL,
@@ -461,7 +461,8 @@ server.on('error', (err) => {
     logger.error(`❌ 端口 ${PORT} 已被占用，无法启动服务`);
     logger.error(`   请检查是否有其他程序正在使用端口 ${PORT}`);
     logger.error(`   或使用命令查看占用端口的进程：netstat -ano | findstr ${PORT}`);
-    process.exit(1);
+    // 使用退出码 69 (EADDRINUSE) 以便端口检测脚本识别并进行轮换
+    process.exit(69);
   } else {
     logger.error('❌ 服务器启动错误:', err.message);
     process.exit(1);

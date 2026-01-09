@@ -5,7 +5,7 @@
 
 const { getRedisClientSync, isRedisConnected } = require('../config/redis');
 const { cacheKeyBuilder, CACHE_NAMESPACES } = require('../utils/cacheKeyBuilder');
-const logger = require('./logger');
+const logger = require('../utils/logger');
 
 // 内存中的统计数据（用于快速访问）
 const memoryStats = new Map();

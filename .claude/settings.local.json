@@ -14,7 +14,8 @@
       "Bash(powershell:*)",
       "Bash(npm install)",
       "Bash(npm run build)",
-      "Bash(npm install -D less)"
+      "Bash(npm install -D less)",
+      "Bash(rm:*)"
     ]
   }
 }

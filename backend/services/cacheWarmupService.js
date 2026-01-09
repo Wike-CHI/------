@@ -5,7 +5,7 @@
 
 const { getRedisClientSync, isRedisConnected } = require('../config/redis');
 const { cacheKeyBuilder, CACHE_NAMESPACES } = require('../utils/cacheKeyBuilder');
-const logger = require('./logger');
+const logger = require('../utils/logger');
 
 // 需要预热的配置数据列表
 const WARMUP_CONFIG_LIST = [
@@ -221,7 +221,7 @@ class CacheWarmupService {
         });
         const loadPromise = config.loader();
         data = await Promise.race([loadPromise, timeoutPromise]);
-      } catch loadError) {
+      } catch (loadError) {
         // 加载失败，标记为跳过
         return {
           name: config.name,

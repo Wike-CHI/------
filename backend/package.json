@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js",
+    "dev": "node scripts/port-check.js",
+    "dev:fixed": "nodemon server.js",
     "test": "node --test services/__tests__/**/*.test.js",
     "init-yearly-membership": "node scripts/initYearlyMembership.js",
     "init-credit-packages": "node scripts/initCreditPackages.js",
