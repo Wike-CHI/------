@@ -21,23 +21,23 @@
 
 ```env
 # 微信开放平台配置
-WECHAT_APP_ID=wxd61929e760e3b534
-WECHAT_APP_SECRET=c205b425e6026bc1fbb3c48b48a95d72
+WECHAT_APP_ID=
+WECHAT_APP_SECRET=
 WECHAT_REDIRECT_URI=http://localhost:5173/wx/callback
 ```
 
 **生产环境配置**：
 
 ```env
-WECHAT_APP_ID=wxd61929e760e3b534
-WECHAT_APP_SECRET=c205b425e6026bc1fbb3c48b48a95d72
+WECHAT_APP_ID=
+WECHAT_APP_SECRET=
 WECHAT_REDIRECT_URI=https://yourdomain.com/wx/callback
 ```
 
 **前端环境变量配置**（`frontend/.env`）：
 
 ```env
-VITE_WECHAT_APP_ID=wxd61929e760e3b534
+VITE_WECHAT_APP_ID=
 ```
 
 ## 🔄 登录流程
@@ -124,7 +124,7 @@ const WxCallback = () => {
         // 保存token和用户信息
         localStorage.setItem('token', result.data.token);
         localStorage.setItem('user', JSON.stringify(result.data.user));
-      
+    
         message.success(result.message || '登录成功！');
         navigate('/');
       } else {
@@ -214,24 +214,24 @@ Content-Type: application/json
 ## 🚀 快速开始
 
 1. **安装依赖**（如果还没有安装 `axios`）：
+
    ```bash
    cd backend
    npm install axios
    ```
-
 2. **配置环境变量**（在 `backend/.env` 中）：
+
    ```env
-   WECHAT_APP_ID=wxd61929e760e3b534
-   WECHAT_APP_SECRET=c205b425e6026bc1fbb3c48b48a95d72
+   WECHAT_APP_ID=
+   WECHAT_APP_SECRET=
    WECHAT_REDIRECT_URI=http://localhost:3000/wx/callback
    ```
-
 3. **前端环境变量配置**（在 `frontend/.env` 中）：
+
    ```env
-   VITE_WECHAT_APP_ID=wxd61929e760e3b534
+   VITE_WECHAT_APP_ID=
    VITE_API_URL=http://localhost:10089
    ```
-
 4. 在前端添加微信登录按钮和二维码容器
 5. 创建回调页面处理微信重定向
 6. 测试登录流程
@@ -239,10 +239,12 @@ Content-Type: application/json
 ## 📦 依赖说明
 
 **后端不需要安装微信官方 SDK**，只需要：
+
 - `axios`：用于调用微信 REST API（已包含在依赖中）
 - `crypto`：Node.js 内置模块，用于生成随机 state
 
 **前端需要**：
+
 - 微信官方 SDK（通过 CDN 动态加载，无需 npm 安装）
 
 ## ⚠️ 注意事项
